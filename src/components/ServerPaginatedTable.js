@@ -25,10 +25,19 @@ const ServerPaginatedTable = props => {
     setAlertDialogInput,
     currentSortOrder,
     currentSort,
-    setCardLoading
+    setCardLoading,
+    viewPort,
+    setOpen,
+    open,
+    appliedFilters,
+    setAvailableFilters,
+    setListCacheId,
+    noDataIndication
   } = props;
 
   const [page, setPage] = useState(1);
+  const [sortField, setSortField] = useState(defaultSortField);
+  const [sortOrder, setSortOrder] = useState(defaultSortOrder);
   const [firstLoad, setFirstLoad] = useState(false);
   const [firstLoadHandle, setFirstLoadHandle] = useState(false);
   const [sizePerPage, setSizePerPage] = useState(defaultSizePerPage);
@@ -56,8 +65,9 @@ useEffect(() => {
     record_id,
     (page - 1) * sizePerPage + 1,
     sizePerPage,
-    currentSort || defaultSortField,
-    currentSortOrder || defaultSortOrder,
+    currentSort || sortField,
+    currentSortOrder || sortOrder,
+    appliedFilters
   )
     .then(({ data }) => {
       if (data.error_code) {
@@ -68,7 +78,15 @@ useEffect(() => {
         if (data.query) {
           const currentPage = (data.query.offset - 1) / sizePerPage + 1;
           setPage(currentPage);
-          setTotalSize(totalDataSize);
+          if (data.filters) {
+            setAvailableFilters && setAvailableFilters(data.filters.available);
+          }
+          if (data.cache_info) {
+            setListCacheId && setListCacheId(data.cache_info.listcache_id);
+          }
+          if (data.pagination) {
+            setTotalSize(data.pagination.total_length);
+          }
         } else {
           setPage(1);
           setTotalSize(0);
@@ -93,8 +111,8 @@ useEffect(() => {
     return;
   }
 
-  if (!currentSort || !currentSortOrder) {
-    return;
+  if (!currentSort && !currentSortOrder) {
+    setPage(1);
   }
 
   logActivity("user", record_id);
@@ -106,8 +124,9 @@ useEffect(() => {
     record_id,
     (page - 1) * sizePerPage + 1,
     sizePerPage,
-    currentSort,
-    currentSortOrder,
+    currentSort || sortField,
+    currentSortOrder || sortOrder,
+    appliedFilters
   )
     .then(({ data }) => {
       if (data.error_code) {
@@ -117,9 +136,15 @@ useEffect(() => {
       } else {
         if (data.query) {
           setData(data.results);
-          const currentPage = (data.query.offset - 1) / sizePerPage + 1;
-          setPage(currentPage);
-          setTotalSize(totalDataSize);
+          if (data.filters) {
+            setAvailableFilters && setAvailableFilters(data.filters.available);
+          }
+          if (data.cache_info) {
+            setListCacheId && setListCacheId(data.cache_info.listcache_id);
+          }
+          if (data.pagination) {
+            setTotalSize(data.pagination.total_length);
+          }
         } else {
           setPage(1);
           setTotalSize(0);
@@ -132,7 +157,7 @@ useEffect(() => {
       axiosError(error, record_id, message, setCardLoading, setAlertDialogInput);
     });
   // eslint-disable-next-line
-}, [currentSort, currentSortOrder]);
+}, [currentSort, currentSortOrder, appliedFilters]);
 
 const handleTableChange = (
   type,
@@ -148,6 +173,8 @@ const handleTableChange = (
     }
 
   setPage(page);
+  setSortField(sortField);
+  setSortOrder(sortOrder);
   setSizePerPage(sizePerPage);
   setCardLoading(true);
   getTableList(
@@ -157,7 +184,8 @@ const handleTableChange = (
     (page - 1) * sizePerPage + 1,
     sizePerPage,
     sortField || currentSort,
-    sortOrder || currentSortOrder
+    sortOrder || currentSortOrder,
+    appliedFilters
   ).then(({ data }) => {
 
     if (data.error_code) {
@@ -168,7 +196,15 @@ const handleTableChange = (
         if (data.query) {
           // place to change values before rendering
           setData(data.results);
-          setTotalSize(totalDataSize);
+          if (data.filters) {
+            setAvailableFilters && setAvailableFilters(data.filters.available);
+          }
+          if (data.cache_info) {
+            setListCacheId && setListCacheId(data.cache_info.listcache_id);
+          }
+          if (data.pagination) {
+            setTotalSize(data.pagination.total_length);
+          }
         } else {
           setPage(1);
           setTotalSize(0);
@@ -198,6 +234,10 @@ const handleTableChange = (
         defaultSortField={defaultSortField}
         defaultSortOrder={defaultSortOrder}
         idField={idField}
+        viewPort={viewPort}
+        setOpen={setOpen}
+        open={open}
+        noDataIndication={noDataIndication}
         // noDataIndication={pageLoading ? "Fetching Data." : "No data available."}
       />)}
       </>

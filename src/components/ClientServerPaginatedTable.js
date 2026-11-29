@@ -1,8 +1,14 @@
 import React from "react";
-
 import ServerPaginatedTable from "./ServerPaginatedTable";
 import ClientPaginatedTable from "./ClientPaginatedTable";
-import PropTypes from 'prop-types';
+import Slide from '@mui/material/Slide';
+
+const Transition = React.forwardRef(function Transition(
+  props,
+  ref
+) {
+  return <Slide direction="up" ref={ref} {...props} />;
+});
 
 const ClientServerPaginatedTable = props => {
   const {
@@ -23,56 +29,61 @@ const ClientServerPaginatedTable = props => {
     currentSortOrder,
     currentSort,
     setAlertDialogInput,
-    setCardLoading
+    setCardLoading,
+    viewPort,
+    setOpen,
+    appliedFilters,
+    setAvailableFilters,
+    setListCacheId,
+    open,
+    noDataIndication
   } = props;
-
-  // const [page, setPage] = useState(1);
-  // const [pageContents, setPageContents] = useState([]);
-  // const [currentSort, setCurrentSort] = useState(defaultSortField);
-  // const [currentSortOrder, setCurrentSortOrder] = useState(defaultSortOrder);
-  // const [sizePerPage, setSizePerPage] = useState(defaultSizePerPage);
 
   return (
     <>
-    {serverPagination ? <ServerPaginatedTable
-      initData={data}
-      columns={columns}
-      defaultSizePerPage={defaultSizePerPage}
-      // totalSize={data.length}
-      onClickTarget={onClickTarget}
-      defaultSortField={defaultSortField}
-      defaultSortOrder={defaultSortOrder}
-      idField={idField}
-      wrapperClasses={wrapperClasses}
-      tableHeader={tableHeader}
-      record_type={record_type}
-      table_id={table_id}
-      record_id={record_id}
-      totalDataSize={totalDataSize}
-      currentSort={currentSort}
-      currentSortOrder={currentSortOrder}
-      setAlertDialogInput={setAlertDialogInput}
-      setCardLoading={setCardLoading}
-    />
-     : <ClientPaginatedTable
-     data={data}
-     columns={columns}
-     onClickTarget={onClickTarget}
-     defaultSizePerPage={defaultSizePerPage}
-     defaultSortField={defaultSortField}
-     defaultSortOrder={defaultSortOrder}
-     idField={idField}
-     wrapperClasses={wrapperClasses}
-     tableHeader={tableHeader}
-     extCurrentSort={currentSort}
-     extCurrentSortOrder={currentSortOrder}
-  />}
+      {serverPagination ? <ServerPaginatedTable
+        initData={data}
+        columns={columns}
+        defaultSizePerPage={defaultSizePerPage}
+        onClickTarget={onClickTarget}
+        defaultSortField={defaultSortField}
+        defaultSortOrder={defaultSortOrder}
+        idField={idField}
+        wrapperClasses={wrapperClasses}
+        tableHeader={tableHeader}
+        record_type={record_type}
+        table_id={table_id}
+        record_id={record_id}
+        totalDataSize={totalDataSize}
+        currentSort={currentSort}
+        currentSortOrder={currentSortOrder}
+        setAlertDialogInput={setAlertDialogInput}
+        setCardLoading={setCardLoading}
+        viewPort={viewPort}
+        setOpen={setOpen}
+        open={open}
+        appliedFilters={appliedFilters}
+        setAvailableFilters={setAvailableFilters}
+        setListCacheId={setListCacheId}
+        noDataIndication={noDataIndication}
+      />
+      : <ClientPaginatedTable
+          data={data}
+          columns={columns}
+          onClickTarget={onClickTarget}
+          defaultSizePerPage={defaultSizePerPage}
+          defaultSortField={defaultSortField}
+          defaultSortOrder={defaultSortOrder}
+          idField={idField}
+          wrapperClasses={wrapperClasses}
+          tableHeader={tableHeader}
+          extCurrentSort={currentSort}
+          extCurrentSortOrder={currentSortOrder}
+          viewPort={viewPort}
+          setOpen={setOpen}
+          open={open}
+      />}
   </>);
 };
 
 export default ClientServerPaginatedTable;
-
-// ClientServerPaginatedTable.propTypes = {
-// 	setAlertDialogInput: PropTypes.func,
-// 	setCardLoading: PropTypes.func
-// };

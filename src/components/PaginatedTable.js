@@ -1,9 +1,13 @@
-import React from "react";
-import BootstrapTable from "react-bootstrap-table-next";
+import React, { useState, useEffect } from "react";
 import { styled } from '@mui/material/styles';
+import BootstrapTable from "react-bootstrap-table-next";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "react-bootstrap-table-next/dist/react-bootstrap-table2.min.css";
 import "react-bootstrap-table2-paginator/dist/react-bootstrap-table2-paginator.min.css";
+import Button from "react-bootstrap/Button";
+import FullscreenExitIcon from '@mui/icons-material/FullscreenExit';
+import FullscreenIcon from '@mui/icons-material/Fullscreen';
+
 import paginationFactory, {
   PaginationProvider,
   PaginationListStandalone,
@@ -46,6 +50,10 @@ const PaginatedTable = ({
   wrapperClasses = "table-responsive",
   totalSizeText = "Results",
   tableHeader,
+  viewPort,
+  setOpen,
+  open,
+  selectRow
 }) => {
   const customTotal = (from, to, size) => (
     <span className="react-bootstrap-table-pagination-total Paginationtext">
@@ -95,14 +103,8 @@ const PaginatedTable = ({
     // }
     onTableChange(type, values);
   };
-  // const useStyles = makeStyles(theme => ({
-  //   tableHeader: {
-  //     backgroundColor: "#167d7d",
-  //     color: theme.palette.common.white,
-  //     height: "50px",
-  //   }
-  // }));
-  // const classes = useStyles();
+
+  const [expand, setExpand] = useState(false);
 
   return (
     <Root>
@@ -119,6 +121,7 @@ const PaginatedTable = ({
         {({ paginationProps, paginationTableProps }) => (
           <div>
             <div>
+              <span style={{paddingTop: "5px"}}>
               <strong className="Paginationtext">Records per page {""}</strong>
               <SizePerPageDropdownStandalone
                 {...paginationProps}
@@ -127,7 +130,17 @@ const PaginatedTable = ({
               <PaginationTotalStandalone {...paginationProps} />
               {/* {onDownload && <button onClick={onDownload}>Download</button>} */}
               {downloadButton}
-              <PaginationListStandalone {...paginationProps} />
+              {viewPort && 
+                <Button
+                  type="button"
+                  style={{ marginLeft: "10px", paddingBottom: "5px", paddingTop: "5px" }}
+                  className="biom-btn-teal"
+                  onClick={() => { setOpen(!open); setExpand(!expand); }}>{!open ? <FullscreenIcon/> : <FullscreenExitIcon/>}
+              </Button>}
+              </span>
+              <span style={{paddingTop: "5px"}}>
+               <PaginationListStandalone {...paginationProps} />
+              </span>
             </div>
             <div style={{paddingTop:"20px"}}>
             <BootstrapTable
@@ -151,6 +164,7 @@ const PaginatedTable = ({
               noDataIndication={noDataIndication}
               rowStyle={rowStyle}
               headerClasses={tableHeader ? tableHeader : classes.tableHeader}
+              selectRow={selectRow}
             />
             </div>
             <div>

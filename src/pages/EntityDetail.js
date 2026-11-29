@@ -4,6 +4,7 @@ import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { getEntityDetail } from "../data/biomarker";
 import { Tab, Tabs, Container } from "react-bootstrap";
 import ClientServerPaginatedTable from "../components/ClientServerPaginatedTable";
+import ClientServerPaginatedTableFullScreen from "../components/ClientServerPaginatedTableFullScreen"
 import "bootstrap/dist/css/bootstrap.min.css";
 import "react-bootstrap-table-next/dist/react-bootstrap-table2.min.css";
 import Sidebar from "../components/navigation/Sidebar";
@@ -1033,7 +1034,7 @@ const EntityDetail = (props) => {
                   <Accordion.Collapse eventKey="0">
                     <Card.Body>
                       {biomarkerComponents && biomarkerComponents.length > 0 && (
-                        <ClientServerPaginatedTable
+                        <ClientServerPaginatedTableFullScreen
                           data={biomarkerComponents}
                           columns={biomarkerColumns}
                           onClickTarget={"#components"}
@@ -1042,6 +1043,22 @@ const EntityDetail = (props) => {
                           record_type={"biomarker"}
                           record_id={id2 + " " + id1}
                           serverPagination={false}
+                          viewPort={true}
+                          download={
+                            {
+                                types:[
+                                  {
+                                    display: "Biomarkers (*.csv)",
+                                    type: "biomarkers_csv",
+                                    format: "csv",
+                                    data: "entity_section",
+                                    section: "biomarkers",
+                                  }
+                                ],
+                              dataId:entityId,
+                              itemType:"biomarkers"
+                            }
+                          }
                         />
                       )}
                       {(biomarkerComponents === undefined || biomarkerComponents.length === 0) && <p>{dataStatus}</p>}

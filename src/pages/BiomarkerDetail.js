@@ -4,6 +4,7 @@ import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { getBiomarkerDetail, getGlycanImageUrl } from "../data/biomarker";
 import { Tab, Tabs, Container } from "react-bootstrap";
 import ClientServerPaginatedTable from "../components/ClientServerPaginatedTable";
+import ClientServerPaginatedTableFullScreen from "../components/ClientServerPaginatedTableFullScreen"
 import "bootstrap/dist/css/bootstrap.min.css";
 import "react-bootstrap-table-next/dist/react-bootstrap-table2.min.css";
 import Sidebar from "../components/navigation/Sidebar";
@@ -228,7 +229,7 @@ const BiomarkerDetail = (props) => {
           setProteinComponents(proComp);
           setComponentTabSelected(glyComp && glyComp.length > 0 ? "glycan" : "protein");
         } else {
-          bioComp = data.biomarker_component.map((obj) => {return {evidence : obj.evidence_source, biomarker : obj.biomarker, biomarker_orig : obj.biomarker_orig, assessed_entity_type : obj.assessed_entity_type, assessed_biomarker_entity_id : obj.assessed_biomarker_entity_id, assessed_biomarker_entity_url : obj.assessed_biomarker_entity_url, local_entity_url : obj.local_entity_url, assessed_biomarker_entity: obj.assessed_biomarker_entity ? obj.assessed_biomarker_entity.recommended_name : "", loinc_code : obj.specimen ?  obj.specimen.map(obj =>{return { loinc_code : obj.loinc_code, loince_code_url: obj.loince_code_url }}).filter((obj, index, self) => obj !== undefined && obj !== "" && self.findIndex(indObj => indObj.loinc_code === obj.loinc_code) === index) : [], specimen_id : obj.specimen ? obj.specimen.map(obj => obj.id).filter((obj, index, self) => obj !== undefined && obj !== "" && self.indexOf(obj) === index) : [], specimen : obj.specimen}})
+          bioComp = data.biomarker_component.map((obj) => {return {evidence : obj.evidence_source, biomarker : obj.biomarker, biomarker_orig : obj.biomarker_orig, assessed_entity_type : obj.assessed_entity_type, assessed_biomarker_entity_id : obj.assessed_biomarker_entity_id, assessed_biomarker_entity_url : obj.assessed_biomarker_entity_url, local_url : obj.local_url, assessed_biomarker_entity: obj.assessed_biomarker_entity ? obj.assessed_biomarker_entity.recommended_name : "", loinc_code : obj.specimen ?  obj.specimen.map(obj =>{return { loinc_code : obj.loinc_code, loince_code_url: obj.loince_code_url }}).filter((obj, index, self) => obj !== undefined && obj !== "" && self.findIndex(indObj => indObj.loinc_code === obj.loinc_code) === index) : [], specimen_id : obj.specimen ? obj.specimen.map(obj => obj.id).filter((obj, index, self) => obj !== undefined && obj !== "" && self.indexOf(obj) === index) : [], specimen : obj.specimen}})
           setBiomarkerComponents(bioComp);
         }
 
@@ -649,7 +650,7 @@ const BiomarkerDetail = (props) => {
       formatter: (value, row) => (
         <>
           <LineTooltip text="View entity details">
-            <Link to={routeConstants.entityDetail + row.local_entity_url}>{row.assessed_biomarker_entity_id}</Link>
+            <Link to={routeConstants.entityDetail + row.local_url}>{row.assessed_biomarker_entity_id}</Link>
           </LineTooltip>
         </>
       ),
@@ -1390,7 +1391,7 @@ const BiomarkerDetail = (props) => {
                       </> : <>
                             <Container>
                             {biomarkerComponents && biomarkerComponents.length > 0 && (
-                              <ClientServerPaginatedTable
+                              <ClientServerPaginatedTableFullScreen
                                 data={biomarkerComponents}
                                 columns={biomarkerColumns}
                                 onClickTarget={"#components"}
@@ -1399,6 +1400,22 @@ const BiomarkerDetail = (props) => {
                                 record_type={"biomarker"}
                                 record_id={id}
                                 serverPagination={false}
+                                viewPort={true}
+                                download={
+                                  {
+                                      types:[
+                                        {
+                                          display: "Biomarker Component (*.csv)",
+                                          type: "biomarker_component_csv",
+                                          format: "csv",
+                                          data: "biomarker_section",
+                                          section: "biomarker_component",
+                                        }
+                                      ],
+                                    dataId:id,
+                                    itemType:"biomarker_component"
+                                  }
+                                }
                               />
                             )}
                              {(biomarkerComponents === undefined || biomarkerComponents.length === 0) && <p>{dataStatus}</p>}

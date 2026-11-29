@@ -143,7 +143,7 @@ const OntologyViewer = (props) => {
 									<h5>Look At</h5>
 									<h2>
 										<span>
-											Ontology for Biomarkers of Clinical Importance (OBCI)
+											Ontology for Biomarkers of Clinical Interest (OBCI)
 										</span>
 									</h2>
 								</div>

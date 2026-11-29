@@ -38,3 +38,16 @@ export const getTableList = (
   return postFormDataTo1(url, queryParamString, myHeaders);
 };
 
+export const getFilterInit = (
+  recordType,
+  tableId,
+  recordId
+) => {
+  const queryParams = {
+    record_type: recordType,
+    table_id: tableId,
+    record_id: recordId
+  };
+
+  return postFormDataTo1(`/pages/filter_init`, queryParams);
+};
