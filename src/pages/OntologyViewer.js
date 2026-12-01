@@ -139,7 +139,7 @@ const OntologyViewer = (props) => {
 					<Col sm={12} md={12} lg={12} xl={8} className="sidebar-page">
 						<div className="sidebar-page-mb">
 							<div className="content-box-md">
-								<div className="horizontal-heading text-center">
+								<div className="horizontal-heading-regular text-center">
 									<h5>Look At</h5>
 									<h2>
 										<span>
