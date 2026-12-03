@@ -47,6 +47,7 @@
   "entityDetail": "/entity/",
   "canonicalList": "/canonical/",
   "ontologyViewer": "/ontology/",
+  "controlledVocabulary": "/controlled-vocabulary/",
   "home": "/home/",
   "default": "/"
 }

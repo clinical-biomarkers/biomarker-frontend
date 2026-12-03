@@ -1,0 +1,15 @@
+{
+  "pageTitle": "Biomarker Controlled Vocabulary",
+  "aspect_type": {
+    "tabTitle": "Aspect Type",
+    "url": "https://raw.githubusercontent.com/clinical-biomarkers/biomarker-controlled-vocabulary/refs/heads/main/aspect_type.txt"
+  },
+  "change_type": {
+    "tabTitle": "Change Type",
+    "url": "https://raw.githubusercontent.com/clinical-biomarkers/biomarker-controlled-vocabulary/refs/heads/main/change_type.txt"
+  },
+  "entity_type": {
+    "tabTitle": "Entity Type",
+    "url": "https://raw.githubusercontent.com/clinical-biomarkers/biomarker-controlled-vocabulary/refs/heads/main/entity_type.txt"
+  }
+}

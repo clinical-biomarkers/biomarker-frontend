@@ -93,3 +93,13 @@ export function glycanSvgUrl(acc) {
 export function glycanJsonUrl(acc) {
   return GLYGEN_API + '/glycan/image_metadata/' + acc;
 }
+
+export async function loadTextFile(url) {
+    const response = await fetch(url);
+    if (response.ok) {
+      const textData = await response.text();
+      return textData;
+    } else {
+      return null;
+    }
+};

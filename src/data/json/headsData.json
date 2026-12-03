@@ -206,5 +206,18 @@
         "content": ""
       }
     ]
+  },
+  "controlledVocabulary": {
+    "title": "Biomarker Controlled Vocabulary",
+    "meta": [
+      {
+        "name": "description",
+        "content": ""
+      },
+      {
+        "name": "keywords",
+        "content": ""
+      }
+    ]
   }
 }

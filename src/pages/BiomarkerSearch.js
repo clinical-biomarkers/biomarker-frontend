@@ -29,7 +29,7 @@ import {
 } from "../envVariables";
 
 /**
- * Biomarker search component for showing protein search tabs.
+ * Biomarker search component.
  */
 const BiomarkerSearch = props => {
   let { id } = useParams("");
@@ -66,7 +66,7 @@ const BiomarkerSearch = props => {
     }
   );
 
-  const [proActTabKey, setProActTabKey] = useState("Simple-Search");
+  const [bioActTabKey, setBioActTabKey] = useState("Simple-Search");
   const [pageLoading, setPageLoading] = useState(true);
   const [searchStarted, setSearchStarted] = useState(false);
   const [alertTextInput, setAlertTextInput] = useReducer(
@@ -275,15 +275,15 @@ const BiomarkerSearch = props => {
         if (anchorElement) {
           var hash = anchorElement.substr(1);
           if (hash ===  "Simple-Search" || hash ===  "Advanced-Search" || hash ===  "AI-Query-Assistant" || hash ===  "Tutorial") {
-            setProActTabKey(hash);	
+            setBioActTabKey(hash);	
           } else {
-            setProActTabKey("Simple-Search");
+            setBioActTabKey("Simple-Search");
           }
         } else {
           if (qryObjOut.selectedTab !== ""){
-            setProActTabKey(qryObjOut.selectedTab);
+            setBioActTabKey(qryObjOut.selectedTab);
           } else {
-            setProActTabKey("Simple-Search");
+            setBioActTabKey("Simple-Search");
           }
         }
 
@@ -311,7 +311,7 @@ const BiomarkerSearch = props => {
                 setBioSimpleSearchTerm(
                   data.cache_info.query.term ? data.cache_info.query.term : ""
                 );
-                setProActTabKey("Simple-Search");
+                setBioActTabKey("Simple-Search");
                 setPageLoading(false);
               } else if (data.cache_info.ai_parsing && hash === "AI-Query-Assistant") {
                 setBioAIQueryAssistantQuestion(
@@ -319,7 +319,7 @@ const BiomarkerSearch = props => {
                     ? data.cache_info.ai_parsing.original_query
                     : ""
                 );
-                setProActTabKey("AI-Query-Assistant");
+                setBioActTabKey("AI-Query-Assistant");
                 setPageLoading(false);
               } else {
                 setBioAdvSearchData({
@@ -389,7 +389,7 @@ const BiomarkerSearch = props => {
                         },
                 });
 
-                setProActTabKey("Advanced-Search");
+                setBioActTabKey("Advanced-Search");
                 setPageLoading(false);
               }
             })
@@ -676,10 +676,10 @@ const BiomarkerSearch = props => {
           <Tabs
             defaultActiveKey="Advanced-Search"
             transition={false}
-            activeKey={proActTabKey}
+            activeKey={bioActTabKey}
             mountOnEnter={true}
             unmountOnExit={true}
-            onSelect={key => setProActTabKey(key)}
+            onSelect={key => setBioActTabKey(key)}
           >
             <Tab
               eventKey="Simple-Search"

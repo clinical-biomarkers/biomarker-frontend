@@ -1029,6 +1029,26 @@ ul.office-details {
   color: var(--gg-blue) !important;
 }
 
+.lnk-btn-biom {
+  text-decoration: none !important;
+  color: var(--biom-teal) !important;
+  border-width: 0 !important;
+  padding: 0 !important;
+  font-size: inherit !important;
+  vertical-align: inherit !important;
+}
+
+.lnk-btn-biom:hover {
+  color: var(--biom-dark-hover-teal) !important;
+}
+
+.lnk-btn-biom:disabled:hover,
+.lnk-btn-biom:disabled {
+  pointer-events: auto !important;
+  cursor: no-drop !important;
+  color: var(--biom-teal) !important;
+}
+
 .search-btn {
   text-decoration: none !important;
   color: var(--gg-blue) !important;

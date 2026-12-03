@@ -18,6 +18,7 @@ import OntologyViewer from "./pages/OntologyViewer";
 import BiomarkerDetail from "./pages/BiomarkerDetail";
 import EntityDetail from "./pages/EntityDetail";
 import CanonicalList from "./pages/CanonicalList";
+import ControlledVocabulary from "./pages/ControlledVocabulary";
 
 /**
  * Defines route path for Biomarker portal. Use routeConstants from routeConstants.json.
@@ -43,6 +44,7 @@ const BiomarkerRoutes = (props) => (
     <Route path={`${routeConstants.biomarkerDetail}:id`} element={<BiomarkerDetail/>} />
     <Route path={`${routeConstants.canonicalList}:id`} element={<CanonicalList/>} />
     <Route path={routeConstants.ontologyViewer} element={<OntologyViewer/>} />
+    <Route path={routeConstants.controlledVocabulary} element={<ControlledVocabulary/>} />
     {/* Keep path='/' at the bottom */}
     <Route path={routeConstants.home} element={<Home/>} />
     <Route path={routeConstants.default} element={<Home/>} />

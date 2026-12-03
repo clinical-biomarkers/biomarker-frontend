@@ -98,6 +98,9 @@ export default function Header(props) {
                 <NavDropdown.Item as={NavLink} to={routeConstants.ontologyViewer}>
                   Biomarker Ontology
                 </NavDropdown.Item>
+                <NavDropdown.Item as={NavLink} to={routeConstants.controlledVocabulary}>
+                  Biomarker Controlled Vocabulary
+                </NavDropdown.Item>
                 <NavDropdown.Item href={BIOMARKER_KNOW_GRAPH} target="_blank" rel="noopener noreferrer">
                   Biomarker Knowledge Graph
                 </NavDropdown.Item>
