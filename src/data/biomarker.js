@@ -199,7 +199,15 @@ export const BIOMARKER_COLUMNS = [
     text: biomarkerStrings.assessed_biomarker_entity_id.name,
     sort: true,
     headerStyle: HeaderwithsameStyle,
-    formatter: (value, row) => <CollapsibleText text={value} lines={5} />
+    formatter: (value, row) => (
+      row.entities && row.entities.length > 0 && row.entities.map(ent =>
+        <LineTooltip text="View details">
+          <Link to={routeConstants.entityDetail + ent.local_url}>
+            {ent.assessed_biomarker_entity_id}
+          </Link>
+        </LineTooltip>
+      )
+    )
   },
   {
     dataField: proteinStrings.hit_score.id,
