@@ -17,7 +17,7 @@ import FeedbackWidget from "../components/FeedbackWidget"
  * Biomarker controlled vocabulary component.
  */
 const ControlledVocabulary = props => {
-  const [conActTabKey, setConActTabKey] = useState('Aspect-Type');
+  const [conActTabKey, setConActTabKey] = useState('Entity-Type');
   const [pageLoading, setPageLoading] = useState(true);
   const [aspectType, setAspectType] = useState("");
   const [changeType, setChangeType] = useState("");
@@ -104,7 +104,7 @@ const ControlledVocabulary = props => {
             <h1 className="page-heading">{biomarkerControlledVocabularyData.pageTitle}</h1>
           </div>
           <Tabs
-            defaultActiveKey='Aspect-Type'
+            defaultActiveKey='Entity-Type'
             transition={false}
             activeKey={conActTabKey}
             mountOnEnter={true}
@@ -112,18 +112,18 @@ const ControlledVocabulary = props => {
             onSelect={key => setConActTabKey(key)}
           >
             <Tab
-              eventKey='Aspect-Type'
-              title={"Aspect Type"}
+              eventKey='Entity-Type'
+              title={"Entity Type"}
               className='tab-content-padding'>
               <div id="contents" class="gf-content-div">
                 <div style={{ padding: 20, content: 'center' }}>
-                  {aspectType !== "" ? <div>
+                  {entityType !== "" ? <div>
                     <div style={{ paddingLeft: 20, paddingRight: 80, float: 'right' }}>
                       <Button
                         className={"lnk-btn-biom"}
                         variant="link"
                         onClick={() => {
-                          downloadFile(aspectType, "aspect_type.txt", "text");
+                          downloadFile(entityType, "entity_type.txt", "text");
                         }}
                         align="bottom"
                       >
@@ -133,11 +133,11 @@ const ControlledVocabulary = props => {
                       </Button>
                     </div>
                     <div style={{ overflow: 'scroll', paddingRight: 40, content: 'center', maxHeight: '600px' }}>
-                      <div><pre>{aspectType}</pre></div>
+                      <div><pre>{entityType}</pre></div>
                     </div>
                   </div>
                     : <div>
-                      {"Aspect Type file not available."}
+                      {"Entity Type file not available."}
                     </div>}
                 </div>
               </div>
@@ -174,18 +174,18 @@ const ControlledVocabulary = props => {
               </div>
             </Tab>
             <Tab
-              eventKey='Entity-Type'
-              title={"Entity Type"}
+              eventKey='Aspect-Type'
+              title={"Aspect Type"}
               className='tab-content-padding'>
               <div id="contents" class="gf-content-div">
                 <div style={{ padding: 20, content: 'center' }}>
-                  {entityType !== "" ? <div>
+                  {aspectType !== "" ? <div>
                     <div style={{ paddingLeft: 20, paddingRight: 80, float: 'right' }}>
                       <Button
                         className={"lnk-btn-biom"}
                         variant="link"
                         onClick={() => {
-                          downloadFile(entityType, "entity_type.txt", "text");
+                          downloadFile(aspectType, "aspect_type.txt", "text");
                         }}
                         align="bottom"
                       >
@@ -195,11 +195,11 @@ const ControlledVocabulary = props => {
                       </Button>
                     </div>
                     <div style={{ overflow: 'scroll', paddingRight: 40, content: 'center', maxHeight: '600px' }}>
-                      <div><pre>{entityType}</pre></div>
+                      <div><pre>{aspectType}</pre></div>
                     </div>
                   </div>
                     : <div>
-                      {"Entity Type file not available."}
+                      {"Aspect Type file not available."}
                     </div>}
                 </div>
               </div>
